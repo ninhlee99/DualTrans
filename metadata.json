@@ -1,0 +1,6 @@
+{
+  "name": "CabinPair — Phiên dịch Cabin Tai nghe Kép",
+  "description": "Ứng dụng phiên dịch cabin đồng thời dùng điện thoại làm trung tâm và tai nghe Bluetooth tách kênh trái/phải theo thời gian thực với Gemini Live API.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
