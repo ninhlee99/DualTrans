@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: cabinpair-interpreter
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: GEMINI_API_KEY
+        sync: false

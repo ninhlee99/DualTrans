@@ -215,8 +215,16 @@ function attachLiveSocket(wss: WebSocketServer): void {
 
     let closingByClient = false;
 
+    // Keep WebSocket alive through cloud reverse proxies (Render, Cloud Run, Fly.io)
+    const keepaliveTimer = setInterval(() => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.ping();
+      }
+    }, 25_000);
+
     const closeAllSessions = () => {
       closingByClient = true;
+      clearInterval(keepaliveTimer);
       try {
         singleSession?.close();
       } catch {
@@ -698,6 +706,11 @@ app.prepare().then(() => {
 
   const server = createServer((req, res) => {
     const parsedUrl = parse(req.url ?? '/', true);
+    if (parsedUrl.pathname === '/api/health') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true }));
+      return;
+    }
     handle(req, res, parsedUrl);
   });
 

@@ -1,5 +1,7 @@
 import type {NextConfig} from 'next';
 
+const isCloudflareExport = process.env.CLOUDFLARE_EXPORT === '1';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   eslint: {
@@ -10,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image placeholder.
   images: {
+    ...(isCloudflareExport ? { unoptimized: true } : {}),
     remotePatterns: [
       {
         protocol: 'https',
@@ -19,7 +22,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: 'standalone',
+  output: isCloudflareExport ? 'export' : 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

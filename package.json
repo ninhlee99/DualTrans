@@ -2,10 +2,15 @@
   "name": "ai-studio-applet",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "NODE_ENV=development node server.ts",
     "build": "next build",
     "start": "NODE_ENV=production node server.ts",
+    "cf:build": "NODE_ENV=production CLOUDFLARE_EXPORT=1 next build",
+    "cf:deploy": "npm run cf:build && npx wrangler deploy",
     "lint": "eslint .",
     "clean": "next clean"
   },
